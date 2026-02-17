@@ -1,0 +1,33 @@
+.app {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.habit-item {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.habit-days {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.day {
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.completed {
+  background: purple;
+  color: white;
+}
+
+.reset {
+  margin-top: 20px;
+}

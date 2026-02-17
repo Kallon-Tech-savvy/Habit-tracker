@@ -1,41 +1,68 @@
-import { useState } from "react";
-import AddHabitForm from "./component/AddHabitForm";
-import HabitList from "./component/HabitList";
-import HabitDays from "./component/HabitDays";
+import { useLocalStorage } from "./hooks/useLocalStorage";
+import HabitList from "./components/Habit";
+import { formatISODate } from "./utils/data";
+import { useState } from 'react';
 
-function App() {
+function App(){
+  const [habits, setHabits] = useLocalStorage("Habits", []);
+  const [newHabitName, setNewHabitName] = useState("");
 
-  const [habits, setHabits] = useState([]);
+  function addHabit(e){
+    e.preventDefault();
+    if (!newHabitName.trim()) return;
 
-  function addHabit(name) {
     const newHabit = {
       id: crypto.randomUUID(),
-      name,
-      completedToday: false
+      name: newHabitName.trim(),
+      createdAt: formatISODate(),
+      completeDates: []
     };
 
     setHabits(prev => [...prev, newHabit]);
+    setNewHabitName("");
   }
 
-  function toggleHabit(id) {
-    setHabits(prev =>
-      prev.map(habit =>
-        habit.id === id
-          ? { ...habit, completedToday: !habit.completedToday }
-          : habit
-      )
-    );
+  function deleteHabit(id){
+    setHabits(prev => prev.filter(habits => habits.id !== id));
+  }
+
+  function updateHabit(id, updatedHabit){
+    setHabits(prev => prev.map(
+      h => (h.id === id ? updatedHabit : h)
+    ));
+  }
+
+  function resetAll(){
+    if(confirm("Reset all progress?")){
+      setHabits([]);
+    }
   }
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Habit Tracker</h1>
+    <div className="app">
+      <h1>A.Kallon Habit Tracker</h1>
 
-      <AddHabitForm onAddHabit={addHabit} />
-      <HabitDays />
-      <HabitList habits={habits} onToggle={toggleHabit} />
+      <form onSubmit={addHabit}>
+        <input type="text"
+                placeholder="New Habit..."
+                value={newHabitName}
+                onChange={e => setNewHabitName(e.target.value)}
+        />
+        <button type="submit">Add</button>
+      </form>
+
+      <HabitList habits={habits}
+                  deleteHabit={deleteHabit}
+                  updateHabit={updateHabit}
+      />
+
+      {habits.length > 0 && (
+        <button onClick={resetAll} className="reset">
+          Reset All
+        </button>
+      )}
     </div>
-  );
+  )
 }
 
 export default App;
