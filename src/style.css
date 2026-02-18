@@ -1,33 +1,435 @@
+/* ═══════════════════════════════════════════════
+   Minimal Dark Aesthetic — Habit Tracker
+   ═══════════════════════════════════════════════ */
+
+/* ── Reset & Base ── */
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #14141f;
+  --surface-hover: #1c1c2e;
+  --border: rgba(77, 208, 225, 0.12);
+  --border-glow: rgba(77, 208, 225, 0.25);
+  --accent: #4dd0e1;
+  --accent-dim: rgba(77, 208, 225, 0.15);
+  --text: #e0e0e8;
+  --text-muted: #6b6b80;
+  --danger: #ee3330;
+  --danger-dim: rgba(239, 83, 80, 0.12);
+  --success: #56cc5c;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Container ── */
 .app {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
-  font-family: sans-serif;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
 }
 
-.habit-item {
-  border: 1px solid #ddd;
-  padding: 10px;
-  margin-bottom: 10px;
+.app-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 32px;
 }
 
-.habit-days {
+.app-title span {
+  color: var(--accent);
+}
+
+/* ── 3D Clock ── */
+.clock-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.clock-3d {
+  perspective: 600px;
+}
+
+.clock-face {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border-glow);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 40px rgba(77, 208, 225, 0.06);
+  transform: rotateX(12deg);
+  transform-style: preserve-3d;
+}
+
+/* Hour markers */
+.hour-marker {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  transform-origin: center center;
+}
+
+.marker-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+  margin: 8px auto 0;
+}
+
+/* Minute ticks */
+.minute-tick {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 1px;
+  height: 6px;
+  margin-left: -0.5px;
+  background: var(--text-muted);
+  opacity: 0.3;
+  transform-origin: 0.5px 74px;
+}
+
+/* Hands */
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 2px;
+}
+
+.hour-hand {
+  width: 3px;
+  height: 36px;
+  margin-left: -1.5px;
+  background: var(--text);
+  z-index: 3;
+}
+
+.minute-hand {
+  width: 2px;
+  height: 50px;
+  margin-left: -1px;
+  background: var(--text);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.second-hand {
+  width: 1px;
+  height: 56px;
+  margin-left: -0.5px;
+  background: var(--accent);
+  z-index: 4;
+}
+
+.center-cap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--accent);
+  z-index: 5;
+  box-shadow: 0 0 8px rgba(77, 208, 225, 0.5);
+}
+
+.clock-date {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── Add Habit Form ── */
+.add-form {
   display: flex;
   gap: 8px;
-  margin-top: 10px;
+  margin-bottom: 28px;
 }
 
-.day {
-  width: 36px;
-  height: 36px;
+.add-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.add-input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.btn-add {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: inherit;
   cursor: pointer;
+  transition: all var(--transition);
 }
 
-.completed {
-  background: purple;
-  color: white;
+.btn-add:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
 }
 
-.reset {
+.btn-add:active {
+  transform: translateY(0);
+}
+
+/* ── Habit List ── */
+.habit-list-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 0;
+  font-size: 0.9rem;
+}
+
+/* ── Habit Item Card ── */
+.habit-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.habit-item:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.habit-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.habit-name {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.edit-input:focus {
+  border-color: var(--accent);
+}
+
+/* ── Buttons (small) ── */
+.btn {
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: transparent;
+}
+
+.btn-edit {
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.btn-edit:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-save {
+  color: var(--success);
+  border-color: rgba(102, 187, 106, 0.3);
+}
+
+.btn-save:hover {
+  background: rgba(102, 187, 106, 0.1);
+}
+
+.btn-delete {
+  color: var(--danger);
+  border-color: var(--danger-dim);
+}
+
+.btn-delete:hover {
+  background: var(--danger-dim);
+}
+
+.btn-reset {
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.btn-reset:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+/* ── Day Buttons Row ── */
+.habit-days {
+  display: flex;
+  gap: 6px;
+}
+
+.day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+  position: relative;
+  gap: 2px;
+}
+
+.day-btn:hover:not(.disabled) {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(77, 208, 225, 0.1);
+}
+
+.day-btn:active:not(.disabled) {
+  transform: translateY(0);
+}
+
+.day-btn.completed {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.day-btn.completed:hover {
+  filter: brightness(1.1);
+  background: var(--accent);
+}
+
+.day-btn.today {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+.day-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: var(--border);
+}
+
+.day-btn.disabled:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--bg);
+}
+
+.day-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+
+.day-number {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.today-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  bottom: 4px;
+}
+
+.day-btn.completed .today-dot {
+  background: var(--bg);
+}
+
+/* ── Reset All Button ── */
+.reset-all {
+  display: block;
+  width: 100%;
   margin-top: 20px;
+  padding: 10px;
+  background: transparent;
+  border: 1px dashed var(--danger-dim);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.reset-all:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-dim);
 }

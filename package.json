@@ -16,7 +16,7 @@
   "license": "ISC",
   "author": "Alhaji C. M. Kallon",
   "type": "module",
-  "main": "eslint.config.js",
+  "main": "src/main.jsx",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
