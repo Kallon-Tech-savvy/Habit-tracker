@@ -1,8 +1,9 @@
 import HabitItem from "./HabitItem";
+import EmptyState from "./EmptyState";
 
-export default function HabitList({ habits, deleteHabit, updateHabit }) {
+export default function HabitList({ habits, onDelete, onUpdate, onEdit, onCreate }) {
   if (!habits.length) {
-    return <p className="habit-list-empty">No habits yet — add one above.</p>;
+    return <EmptyState onCreate={onCreate} />;
   }
 
   return (
@@ -11,8 +12,9 @@ export default function HabitList({ habits, deleteHabit, updateHabit }) {
         <HabitItem
           key={habit.id}
           habit={habit}
-          deleteHabit={deleteHabit}
-          updateHabit={updateHabit}
+          onDelete={onDelete}
+          onUpdate={onUpdate}
+          onEdit={onEdit}
         />
       ))}
     </div>
